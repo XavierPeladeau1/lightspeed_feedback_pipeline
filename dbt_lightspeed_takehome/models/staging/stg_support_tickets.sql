@@ -1,13 +1,18 @@
-
-/*
-    Welcome to your first dbt model!
-    Did you know that you can also configure models directly within SQL files?
-    This will override configurations stated in dbt_project.yml
-
-    Try changing "table" to "view" below
-*/
-
 {{ config(materialized='table') }}
 
-select *
-from {{ ref('support_tickets')}}
+with source as (
+    select
+        merchant_id,
+        ticket_id,
+        category,
+        description,
+        resolution,
+        created_at
+    from {{ ref('raw_support_tickets')}}
+)
+
+
+select 
+* except (created_at),
+date(created_at) as created_date -- convert datetime to date
+from source 

@@ -9,5 +9,12 @@
 
 {{ config(materialized='table') }}
 
-select *
-from {{ ref('app_reviews')}}
+select
+    merchant_id,
+    rating,
+    review_text,
+    date,
+    platform
+from {{ ref('raw_app_reviews')}}
+-- Drop unauthenticated reviews since we can't link them to merchants :
+where merchant_id is not null
