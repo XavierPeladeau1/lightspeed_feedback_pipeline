@@ -3,6 +3,8 @@ from google.cloud import bigquery
 from google import genai
 import pandas as pd
 import re
+import altair as alt
+import json
 
 st.set_page_config(layout="wide")
 
@@ -55,38 +57,177 @@ with filter_col2:
 tab1, tab2 = st.tabs(["📊 Executive Dashboard", "💬 Ask the AI"])
 
 with tab1:
-    st.header("High-Level Insights")
+    st.header("Executive Dashboard")
 
     df_dashboard = df_raw.copy()
 
-    # Apply date filter
+    # Apply date filter and compute previous period for % change
+    df_prev = pd.DataFrame(columns=df_raw.columns)
     if len(date_range) == 2:
         start_date, end_date = date_range
         df_dashboard = df_dashboard[
-            (df_dashboard["created_date"].dt.date >= start_date) &
-            (df_dashboard["created_date"].dt.date <= end_date)
+            (df_dashboard["created_date"].dt.date >= start_date)
+            & (df_dashboard["created_date"].dt.date <= end_date)
         ]
+        period_days = (end_date - start_date).days
+        if period_days > 0:
+            prev_start = start_date - pd.Timedelta(days=period_days)
+            prev_end = start_date - pd.Timedelta(days=1)
+            df_prev = df_raw[
+                (df_raw["created_date"].dt.date >= prev_start)
+                & (df_raw["created_date"].dt.date <= prev_end)
+            ]
 
     # Apply merchant filter
     if selected_merchant_label != "All":
         selected_merchant_id = merchant_id_map[selected_merchant_label]
         df_dashboard = df_dashboard[df_dashboard["merchant_id"] == selected_merchant_id]
-    
-    # 1. KPI Scorecards using st.columns
-    col1, col2, col3 = st.columns(3)
-    col1.metric("Total Feedback Items", df_dashboard.shape[0]) # Replace with dynamic df counts
-    col2.metric("Avg Urgency Score", round(df_dashboard["urgency_score"].mean(), 2))
-    revenue_at_risk = df_dashboard[df_dashboard["feedback_type"] == 'Churn_Risk']["monthly_recurring_revenue"].sum()
-    col3.metric("Revenue at Risk", revenue_at_risk) 
-    
+        df_prev = df_prev[df_prev["merchant_id"] == selected_merchant_id]
 
-    # 2. Charts
-    st.subheader("Feedback by Product Area")
-    st.bar_chart(df_dashboard['product_area'].value_counts())
-    
-    st.subheader("High Urgency / High MRR Customers")
-    # Display a filtered dataframe showing only the most critical issues
-    st.dataframe(df_dashboard[(df_dashboard.urgency_score == 5) & (df_dashboard.subscription_tier == 'Enterprise')])
+    # ── Section 1: Global Counts (2×2) ──────────────────────────────
+    st.subheader("Global Counts")
+
+    def _count(df, sentiment, source_type):
+        return int(
+            ((df["sentiment"] == sentiment) & (df["source_type"] == source_type)).sum()
+        )
+
+    def _delta(cur, prev):
+        if prev == 0:
+            return None
+        return f"{((cur - prev) / prev) * 100:+.1f}%"
+
+    pos_reviews = _count(df_dashboard, "Positive", "App Review")
+    neg_reviews = _count(df_dashboard, "Negative", "App Review")
+    pos_tickets = _count(df_dashboard, "Positive", "Support Ticket")
+    neg_tickets = _count(df_dashboard, "Negative", "Support Ticket")
+
+    prev_pos_reviews = _count(df_prev, "Positive", "App Review")
+    prev_neg_reviews = _count(df_prev, "Negative", "App Review")
+    prev_pos_tickets = _count(df_prev, "Positive", "Support Ticket")
+    prev_neg_tickets = _count(df_prev, "Negative", "Support Ticket")
+
+    r1c1, r1c2 = st.columns(2)
+    r2c1, r2c2 = st.columns(2)
+
+    r1c1.metric(
+        "✅ Positive App Reviews", pos_reviews,
+        delta=_delta(pos_reviews, prev_pos_reviews),
+    )
+    r1c2.metric(
+        "❌ Negative App Reviews", neg_reviews,
+        delta=_delta(neg_reviews, prev_neg_reviews),
+        delta_color="inverse",
+    )
+    r2c1.metric(
+        "✅ Positive Support Tickets", pos_tickets,
+        delta=_delta(pos_tickets, prev_pos_tickets),
+    )
+    r2c2.metric(
+        "❌ Negative Support Tickets", neg_tickets,
+        delta=_delta(neg_tickets, prev_neg_tickets),
+        delta_color="inverse",
+    )
+
+    st.divider()
+
+    # ── Section 2: Required Human Review ────────────────────────────
+    st.subheader("Required Human Review")
+    df_human_review = df_dashboard[df_dashboard["requires_human_review"] == True]
+    if df_human_review.empty:
+        st.info("No items currently flagged for human review.")
+    else:
+        st.dataframe(
+            df_human_review[
+                ["merchant_id", "source_type", "created_date", "feedback_text",
+                 "core_theme", "product_area", "feedback_type", "sentiment",
+                 "urgency_score", "confidence_score"]
+            ],
+            use_container_width=True,
+        )
+
+    st.divider()
+
+    # ── Section 3: Breakdown by Feedback Type ───────────────────────
+    st.subheader("Breakdown by Feedback Type")
+
+    if not df_dashboard.empty:
+        feedback_counts = (
+            df_dashboard["feedback_type"]
+            .value_counts()
+            .reset_index()
+            .rename(columns={"feedback_type": "Feedback Type", "count": "Count"})
+        )
+
+        pie_chart = (
+            alt.Chart(feedback_counts)
+            .mark_arc(innerRadius=50)
+            .encode(
+                theta=alt.Theta("Count:Q"),
+                color=alt.Color("Feedback Type:N"),
+                tooltip=["Feedback Type", "Count"],
+            )
+            .properties(width=500, height=400)
+        )
+        st.altair_chart(pie_chart, use_container_width=True)
+
+        # LLM-based trend extraction per feedback type
+        themes_by_type = {}
+        for ftype in df_dashboard["feedback_type"].dropna().unique():
+            themes = (
+                df_dashboard[df_dashboard["feedback_type"] == ftype]["core_theme"]
+                .dropna()
+                .tolist()
+            )
+            if themes:
+                themes_by_type[ftype] = themes
+
+        @st.cache_data(show_spinner="Extracting major trends…")
+        def extract_trends(themes_json: str) -> dict:
+            themes_dict = json.loads(themes_json)
+            results = {}
+            for ftype, themes in themes_dict.items():
+                prompt = (
+                    "You are analyzing customer feedback themes for a SaaS company (Lightspeed). "
+                    f"Below are the core themes extracted from '{ftype.replace('_', ' ')}' feedback entries:\n\n"
+                    + "\n".join(f"- {t}" for t in themes)
+                    + "\n\nIdentify the 3-5 major trends from these themes. "
+                    "For each trend, give a concise one-sentence description. "
+                    "Return a numbered list only."
+                )
+                response = genai_client.models.generate_content(
+                    model="gemini-2.5-flash-lite", contents=prompt
+                )
+                results[ftype] = response.text.strip()
+            return results
+
+        if themes_by_type:
+            trends = extract_trends(json.dumps(themes_by_type, sort_keys=True))
+            st.markdown("#### Major Trends")
+            for ftype, trend_text in trends.items():
+                st.markdown(f"**{ftype.replace('_', ' ')}**")
+                st.markdown(trend_text)
+    else:
+        st.info("No feedback data for the selected filters.")
+
+    st.divider()
+
+    # ── Section 4: Churn Risks ──────────────────────────────────────
+    st.subheader("⚠️ Churn Risks")
+    df_churn = df_dashboard[df_dashboard["feedback_type"] == "Churn_Risk"]
+    if df_churn.empty:
+        st.success("No churn risks identified for the selected filters.")
+    else:
+        st.dataframe(
+            df_churn[
+                ["merchant_id", "business_type", "subscription_tier",
+                 "monthly_recurring_revenue", "core_theme", "feedback_text",
+                 "urgency_score"]
+            ]
+            .sort_values("monthly_recurring_revenue", ascending=False)
+            .reset_index(drop=True),
+            use_container_width=True,
+        )
 
 
 with tab2:

@@ -1,3 +1,7 @@
 logs/
 venv/
 .streamlit/
+*.pyc
+__pycache__/
+dbt_modules/
+target/

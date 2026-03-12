@@ -13,14 +13,14 @@ NUM_REVIEWS = 150
 NUM_TICKETS = 100
 
 # 1. Generate Merchants Table
-merchant_ids = [fake.unique.uuid4() for _ in range(NUM_MERCHANTS)]
+merchant_ids = [i for i in range(NUM_MERCHANTS)]
 business_types = ['Apparel', 'Restaurant', 'Sporting Goods', 'Bike Shop', 'Cafe']
 tiers = ['Basic', 'Pro', 'Enterprise']
 
 merchants_data = []
 for m_id in merchant_ids:
     merchants_data.append({
-        'merchant_id': m_id,
+        'merchant_id': 'M-' + m_id,
         'business_type': random.choice(business_types),
         'subscription_tier': random.choices(tiers, weights=[0.5, 0.3, 0.2])[0],
         'monthly_recurring_revenue': round(random.uniform(50, 1000), 2),
