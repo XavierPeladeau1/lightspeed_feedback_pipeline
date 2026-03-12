@@ -3,8 +3,8 @@ from google.cloud import bigquery
 from google import genai
 import pandas as pd
 import re
-import altair as alt
 import json
+import datetime
 
 st.set_page_config(layout="wide")
 
@@ -25,7 +25,7 @@ filter_col1, filter_col2 = st.columns(2)
 with filter_col1:
     date_range = st.date_input(
         "Filter by date range",
-        value=(pd.Timestamp("2025-05-01"), pd.Timestamp("2025-08-01")),
+        value=(pd.Timestamp("2025-01-01"), pd.Timestamp("2025-11-01")),
         min_value=pd.Timestamp("2025-01-01"),
         max_value=pd.Timestamp.today(),
     )
@@ -221,9 +221,10 @@ if page == "📊 Executive Dashboard":
             ):
                 merchant_churn = df_churn[df_churn["merchant_id"] == mid]
                 for _, row in merchant_churn.iterrows():
+                    created_date = datetime.date.strftime(row['created_date'], '%Y-%m-%d')
                     st.markdown(
                         f"- **[{row['source_type']}]** (urgency {row['urgency_score']}) "
-                        f"_{row['core_theme']}_ — {row['feedback_text']}"
+                        f"_{row['core_theme']}_ — {created_date} - {row['feedback_text']}"
                     )
 
 
