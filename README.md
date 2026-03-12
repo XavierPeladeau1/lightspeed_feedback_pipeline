@@ -37,4 +37,4 @@ LLMs are used in scenarios where rigid logic cannot be applied, which in this ca
 dbt's native features have been used to ensure data quality and consistency throughout the pipeline. Automated test are run every time the tables are updated. They check for issues such as missing values, duplicates, and referential integrity. For example, a test checks that there are no reviews without a corresponding merchant, and another test checks that all support tickets have a valid resolution status. In addition, tests on AI outputs have been implemented to ensure that they respect the expected value ranges.
 
 ![dbt tests](dbt_tests_examples.png)
-![dbt tests2](dbt_tests_examples_2.png)
+![dbt tests](dbt_tests_examples2.png)
