@@ -1,7 +1,3 @@
-{{ config(
-    materialized='table'
-) }}
-
 WITH unioned_feedback AS (
     -- 1. Standardize and combine the two feedback streams
     SELECT 

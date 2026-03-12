@@ -1,18 +1,9 @@
-{{ config(materialized='table') }}
-
-with source as (
-    select
-        merchant_id,
-        ticket_id,
-        category,
-        description,
-        resolution,
-        created_at
-    from {{ ref('raw_support_tickets')}}
-)
-
-
-select 
-* except (created_at),
-date(created_at) as created_date -- convert datetime to date
-from source 
+-- Standardize field names and data types across sources in the staging layer.
+select
+    cast(merchantId as int) as merchant_id, -- Ensure merchant_id is an integer for consistent joins
+    ticketId as ticket_id,
+    category,
+    description,
+    resolution,
+    date(createdAt) as created_date
+from {{ ref('src_support_tickets')}}

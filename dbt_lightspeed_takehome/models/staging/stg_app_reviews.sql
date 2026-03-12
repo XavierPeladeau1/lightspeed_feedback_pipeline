@@ -1,20 +1,9 @@
-
-/*
-    Welcome to your first dbt model!
-    Did you know that you can also configure models directly within SQL files?
-    This will override configurations stated in dbt_project.yml
-
-    Try changing "table" to "view" below
-*/
-
-{{ config(materialized='table') }}
-
 select
-    merchant_id,
-    rating,
+    cast(merchant_id as int) as merchant_id, -- Ensure merchant_id is an integer for consistent joins
+    cast(rating as int) as rating, -- Ensure rating is an integer
     review_text,
     date,
     platform
-from {{ ref('raw_app_reviews')}}
+from {{ ref('src_app_reviews')}}
 -- Drop unauthenticated reviews since we can't link them to merchants :
 where merchant_id is not null

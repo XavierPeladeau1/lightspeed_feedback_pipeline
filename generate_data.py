@@ -1,8 +1,6 @@
-import os
 import pandas as pd
 from faker import Faker
 import random
-from datetime import datetime, timedelta
 
 fake = Faker()
 Faker.seed(42)
@@ -13,7 +11,7 @@ NUM_REVIEWS = 150
 NUM_TICKETS = 100
 
 # 1. Generate Merchants Table
-merchant_ids = [i for i in range(NUM_MERCHANTS)]
+merchant_ids = [str(i) for i in range(NUM_MERCHANTS)]
 business_types = ['Apparel', 'Restaurant', 'Sporting Goods', 'Bike Shop', 'Cafe']
 tiers = ['Basic', 'Pro', 'Enterprise']
 
@@ -29,12 +27,6 @@ for m_id in merchant_ids:
 
 df_merchants = pd.DataFrame(merchants_data)
 
-# Inject your specific Montreal/Laval Running Store as an Enterprise client
-special_merchant_id = merchant_ids[0]
-df_merchants.loc[0, 'business_type'] = 'Running Apparel'
-df_merchants.loc[0, 'subscription_tier'] = 'Enterprise'
-df_merchants.loc[0, 'monthly_recurring_revenue'] = 1250.00
-df_merchants.loc[0, 'tenure_years'] = 10.0
 
 # 2. Generate App Store Reviews with Templated Text
 review_templates = [
@@ -51,10 +43,10 @@ for _ in range(NUM_REVIEWS):
     template = random.choice(review_templates)
     reviews_data.append({
         'merchant_id': random.choice(merchant_ids) if random.random() >= 0.05 else None, # Set 5% of merchant ids to None (Unauthenticated reviews)
-        'rating': template[1] if random.random() >= 0.05 else -1, # Set 5% of ratings to impossible values 
-        'review_text': template[0], # [cite: 22]
-        'date': fake.date_between(start_date='-1y', end_date='today'), # [cite: 23]
-        'platform': random.choice(['iOS', 'Android']) # [cite: 24]
+        'rating': str(template[1]) if random.random() >= 0.05 else "-1", # Set 5% of ratings to impossible values 
+        'review_text': template[0],
+        'date': fake.date_between(start_date='-1y', end_date='today'),
+        'platform': random.choice(['iOS', 'Android'])
     })
 
 df_reviews = pd.DataFrame(reviews_data)
@@ -72,19 +64,19 @@ ticket_descriptions = [
 tickets_data = []
 for _ in range(NUM_TICKETS):
     tickets_data.append({
-        'merchant_id': random.choice(merchant_ids), # [cite: 28]
-        'ticket_id': fake.unique.bothify(text='TKT-####'), # [cite: 29]
-        'category': random.choice(ticket_categories), # [cite: 30]
-        'description': random.choice(ticket_descriptions), # [cite: 31]
-        'resolution': random.choice(['Resolved', 'Pending', 'Escalated']), # [cite: 32]
-        'created_at': fake.date_time_between(start_date='-6m', end_date='now') # [cite: 33]
+        'merchantId': random.choice(merchant_ids),
+        'ticketId': fake.unique.bothify(text='TKT-####'),
+        'category': random.choice(ticket_categories),
+        'description': random.choice(ticket_descriptions),
+        'resolution': random.choice(['Resolved', 'Pending', 'Escalated']),
+        'createdAt': fake.date_time_between(start_date='-1y', end_date='now')
     })
 
 df_tickets = pd.DataFrame(tickets_data)
 
 # Export to CSV to load into BigQuery
-df_merchants.to_csv('./dbt_lightspeed_takehome/seeds/merchants.csv', index=False)
-df_reviews.to_csv('./dbt_lightspeed_takehome/seeds/app_reviews.csv', index=False)
-df_tickets.to_csv('./dbt_lightspeed_takehome/seeds/support_tickets.csv', index=False)
+df_merchants.to_csv('./dbt_lightspeed_takehome/seeds/src_merchants.csv', index=False)
+df_reviews.to_csv('./dbt_lightspeed_takehome/seeds/src_app_reviews.csv', index=False)
+df_tickets.to_csv('./dbt_lightspeed_takehome/seeds/src_support_tickets.csv', index=False)
 
 print("Synthetic data generated successfully!")

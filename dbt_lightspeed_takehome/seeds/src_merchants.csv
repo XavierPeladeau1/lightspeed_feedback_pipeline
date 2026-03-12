@@ -1,0 +1,51 @@
+merchant_id,business_type,subscription_tier,monthly_recurring_revenue,tenure_years
+M-0,Apparel,Basic,311.28,2.6
+M-1,Apparel,Pro,897.57,1.3
+M-2,Bike Shop,Basic,139.01,2.7
+M-3,Cafe,Basic,238.9,6.7
+M-4,Cafe,Basic,476.75,3.1
+M-5,Apparel,Pro,201.68,4.5
+M-6,Sporting Goods,Basic,959.35,3.7
+M-7,Apparel,Basic,391.03,3.8
+M-8,Sporting Goods,Enterprise,743.25,5.6
+M-9,Bike Shop,Basic,328.52,6.5
+M-10,Sporting Goods,Pro,719.34,0.9
+M-11,Restaurant,Pro,985.96,8.6
+M-12,Apparel,Basic,480.74,8.4
+M-13,Restaurant,Basic,249.03,3.0
+M-14,Apparel,Pro,212.58,7.4
+M-15,Restaurant,Basic,306.45,9.3
+M-16,Cafe,Basic,358.07,7.8
+M-17,Apparel,Basic,80.5,3.5
+M-18,Sporting Goods,Basic,917.48,5.9
+M-19,Sporting Goods,Basic,524.27,8.9
+M-20,Bike Shop,Basic,182.65,7.6
+M-21,Cafe,Basic,605.36,9.0
+M-22,Bike Shop,Basic,997.46,1.8
+M-23,Bike Shop,Basic,94.76,1.5
+M-24,Restaurant,Pro,451.05,1.1
+M-25,Bike Shop,Pro,494.65,2.9
+M-26,Cafe,Enterprise,60.91,7.3
+M-27,Cafe,Pro,780.17,3.7
+M-28,Sporting Goods,Basic,481.04,9.6
+M-29,Sporting Goods,Enterprise,773.86,5.3
+M-30,Apparel,Enterprise,333.52,6.6
+M-31,Cafe,Basic,405.22,2.0
+M-32,Cafe,Enterprise,619.0,5.1
+M-33,Apparel,Enterprise,884.79,8.4
+M-34,Sporting Goods,Basic,278.83,5.9
+M-35,Apparel,Basic,511.69,1.2
+M-36,Cafe,Pro,171.97,5.0
+M-37,Cafe,Basic,551.29,6.3
+M-38,Restaurant,Enterprise,767.5,7.1
+M-39,Sporting Goods,Basic,688.1,4.0
+M-40,Cafe,Basic,285.51,1.1
+M-41,Apparel,Pro,268.61,2.6
+M-42,Apparel,Pro,105.93,1.1
+M-43,Apparel,Enterprise,117.31,2.8
+M-44,Bike Shop,Basic,175.7,9.4
+M-45,Cafe,Pro,280.85,5.0
+M-46,Bike Shop,Basic,142.08,4.6
+M-47,Bike Shop,Basic,870.64,1.0
+M-48,Apparel,Basic,741.8,8.1
+M-49,Apparel,Basic,230.7,4.8

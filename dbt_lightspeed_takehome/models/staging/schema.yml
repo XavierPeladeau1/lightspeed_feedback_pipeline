@@ -8,7 +8,6 @@ models:
       - name: merchant_id
         description: "The primary key for this table"
         data_tests:
-          - unique
           - not_null
       - name: rating
         description: "The rating given by the merchant in the app review"
@@ -43,10 +42,12 @@ models:
       - name: merchant_id
         description: "The primary key for this table"
         data_tests:
-          - unique
           - not_null
       - name: ticket_id
         description: "The unique identifier for each support ticket"
+        data_tests:
+          - unique
+          - not_null
       - name: category
         description: "The category of the support ticket (e.g. Billing, Technical,
         Account Management)"
