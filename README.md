@@ -1,27 +1,35 @@
 # Lightspeed Feedback Pipeline
 
-This repository contains the code for my solution to the Lightspeed feedback pipeline take-home assignment. The goal of this project is to create a data pipeline that ingests customer feedback data, processes it, and provides insights to help improve customer satisfaction.
+This repository contains the code for my solution to the Lightspeed feedback pipeline take-home assignment.
 
 
 ## Setup Instructions
-1. **Run generate_data.py**: This script generates synthetic data for merchants, app reviews and support tickets, simulating the kind of data that might be collected in a real-world scenario. The generated data is saved as CSV files in the `dbt_lightspeed_takehome/seeds/` directory.
+1. **Run generate_data.py**: This script generates synthetic data for merchants, app reviews and support tickets. The generated data is saved as CSV files in the `dbt_lightspeed_takehome/seeds/` directory.
 2. **Run dbt build**: Navigate to the `dbt_lightspeed_takehome` directory, then run `dbt build`. This command executes the dbt models to transform the raw data into a unified customer feedback table, which can then be used for analysis and insights generation. It also runs tests to ensure data quality and consistency. The dbt models are designed to clean and normalize the data, making it easier to analyze and derive insights from customer feedback.
 3. **Run the Streamlit app locally**: This app provides a user-friendly interface to explore the insights generated from the customer feedback data. You can run it using the command `streamlit run streamlit.py` from the root directory of the project.
 
 
+## Documentation
 
+### Data Sources and Assumptions
+Three synthetic data sources:
+1. **Merchants**: Contains information about merchants, including their ID, name, and industry. This could be obtained from an internal database or CRM system.
+2. **App Reviews**: Contains customer reviews of the app, including the review ID, merchant ID, review text, rating, and timestamp. This data could be sourced from app stores.
+3. **Support Tickets**: Contains information about support tickets submitted by customers, including the ticket ID, merchant ID, issue description, resolution status, and timestamp. This data could be sourced from a customer support platform.
 
-## Notes:
-Pour les erreurs, donner deux exemples: un qui est attendu et corrigé par le SQL, l'autre qui est flaggé par un test.
+Slight variations in data types, formats and naming conventions have been introduced to simulate real-world data inconsistencies and challenges.
 
+### Pipeline Architecture
+Screenshot from the generated dbt DAG:
+![dbt DAG](pipeline_screenshot.png)
 
-Mentionner qu'une version plus avancée pourrait lier les tickets aux reviews laissées par un même client pendant une même période, afin de mieux comprendre les problèmes rencontrés par les clients et leur impact sur la satisfaction globale.
+An additional processing step is done in the Streamlit app, where a second LLM step is run to normalize themes into higher-level issue clusters.
 
+### Usage of AI/LLM
+LLMs can support almost any processing step in theory, but compared to well-defined logic, their use is expensive, slow and non-deterministic. For this reason, their use has been limited to scenarios where rigid logic cannot be applied, which in this case is the extraction of themes and evaluation of priority from unstructured text data. Another use case which is often appreciated by end users is the ability to translate natural language queries into SQL, which is also supported in the Streamlit app.
 
+### Data Quality and Testing
 
-La gestion des hallucinations inclue la température à 0 et un flag for human review quand le LLM est incertain.
+dbt's native features have been used to ensure data quality and consistency throughout the pipeline. Automated test are therefore run every time the tables are updated. They check for issues such as missing values, duplicates, and referential integrity. For example, a test checks that there are no reviews without a corresponding merchant, and another test checks that all support tickets have a valid resolution status.
 
-
-
-TODO:
-run a second LLM step to normalize themes into higher-level issue clusters."
+![dbt tests](dbt_tests_examples.png)
