@@ -27,9 +27,10 @@ Screenshot from the generated dbt DAG:
 ![dbt DAG](pipeline_screenshot.png)
 
 An additional processing step is done in the Streamlit app, where a second LLM step is run to normalize themes into higher-level issue clusters.
+Tables prefixed with "src_" are raw data tables, while tables prefixed with "stg_" are staging tables where data is cleaned, normalized and typified. Tables prefixed with "fct_" are fact tables where data from multiple sources is combined to create a unified view for analysis and insights generation.
 
 ### Usage of AI/LLM
-LLMs can support almost any processing step in theory, but compared to well-defined logic, their use is expensive, slow and non-deterministic. For this reason, their use has been limited to scenarios where rigid logic cannot be applied, which in this case is the extraction of themes and evaluation of priority from unstructured text data. Another use case which is often appreciated by end users is the ability to translate natural language queries into SQL, which is also supported in the Streamlit app.
+LLMs are used in scenarios where rigid logic cannot be applied, which in this case is the extraction of themes and evaluation of priority from unstructured text data. Another use case which is often appreciated by end users is the ability to translate natural language queries into SQL, which is also supported in the Streamlit app.
 
 ### Data Quality and Testing
 
