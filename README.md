@@ -4,9 +4,12 @@ This repository contains the code for my solution to the Lightspeed feedback pip
 
 
 ## Setup Instructions
-1. **Run generate_data.py**: This script generates synthetic data for merchants, app reviews and support tickets. The generated data is saved as CSV files in the `dbt_lightspeed_takehome/seeds/` directory.
-2. **Run dbt build**: Navigate to the `dbt_lightspeed_takehome` directory, then run `dbt build`. This command executes the dbt models to transform the raw data into a unified customer feedback table, which can then be used for analysis and insights generation. It also runs tests to ensure data quality and consistency. The dbt models are designed to clean and normalize the data, making it easier to analyze and derive insights from customer feedback.
-3. **Run the Streamlit app locally**: This app provides a user-friendly interface to explore the insights generated from the customer feedback data. You can run it using the command `streamlit run streamlit.py` from the root directory of the project.
+1. **Configure a virtual environment**: It is recommended to use a virtual environment to manage dependencies. You can create one using `python -m venv venv` and activate it with `source venv/bin/activate` on Unix or `venv\Scripts\activate` on Windows.
+2. **Install dependencies**: Run `pip install -r requirements.txt` to install the necessary Python libraries for the project, including dbt and Streamlit.
+3. **Set DBT_PROFILES_DIR**: Run `export DBT_PROFILES_DIR=$(pwd)/dbt_lightspeed_takehome` on Unix or `set DBT_PROFILES_DIR=%cd%\dbt_lightspeed_takehome` on Windows to set the environment variable that points to the dbt profiles directory.
+4. **Run generate_data.py**: This script generates synthetic data for merchants, app reviews and support tickets. The generated data is saved as CSV files in the `dbt_lightspeed_takehome/seeds/` directory.
+5. **Run dbt build**: Navigate to the `dbt_lightspeed_takehome` directory, then run `dbt build`. This command executes the dbt models to transform the raw data into a unified customer feedback table, which can then be used for analysis and insights generation. It also runs tests to ensure data quality and consistency. The dbt models are designed to clean and normalize the data, making it easier to analyze and derive insights from customer feedback.
+6. **Run the Streamlit app locally**: This app provides a user-friendly interface to explore the insights generated from the customer feedback data. You can run it using the command `streamlit run streamlit.py` from the root directory of the project.
 
 
 ## Documentation
