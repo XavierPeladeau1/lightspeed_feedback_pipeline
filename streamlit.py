@@ -131,24 +131,7 @@ if page == "📊 Executive Dashboard":
 
     st.divider()
 
-    # ── Section 2: Required Human Review ────────────────────────────
-    st.subheader("Required Human Review")
-    df_human_review = df_dashboard[df_dashboard["requires_human_review"] == True]
-    if df_human_review.empty:
-        st.info("No items currently flagged for human review.")
-    else:
-        st.dataframe(
-            df_human_review[
-                ["merchant_id", "source_type", "created_date", "feedback_text",
-                 "core_theme", "product_area", "feedback_type", "sentiment",
-                 "urgency_score", "confidence_score"]
-            ],
-            use_container_width=True,
-        )
-
-    st.divider()
-
-    # ── Section 3: Breakdown by Feedback Type ───────────────────────
+    # ── Section 2: Breakdown by Feedback Type ───────────────────────
     st.subheader("Breakdown by Feedback Type")
 
     if not df_dashboard.empty:
@@ -175,7 +158,7 @@ if page == "📊 Executive Dashboard":
                     f"Below are the core themes extracted from '{ftype.replace('_', ' ')}' feedback entries:\n\n"
                     + "\n".join(f"- {t}" for t in themes)
                     + "\n\nIdentify the 3-5 major trends from these themes. "
-                    "For each trend, give a concise one-sentence description. "
+                    "For each trend, give a concise one-sentence description, and an estimate of the percentage of entries that are related to the trend. "
                     "Return a numbered list only."
                 )
                 response = genai_client.models.generate_content(
@@ -195,7 +178,7 @@ if page == "📊 Executive Dashboard":
 
     st.divider()
 
-    # ── Section 4: Churn Risks ──────────────────────────────────────
+    # ── Section 3: Churn Risks ──────────────────────────────────────
     st.subheader("⚠️ Churn Risks")
     df_churn = df_dashboard[df_dashboard["feedback_type"] == "Churn_Risk"]
     if df_churn.empty:
@@ -226,6 +209,24 @@ if page == "📊 Executive Dashboard":
                         f"- **[{row['source_type']}]** (urgency {row['urgency_score']}) "
                         f"_{row['core_theme']}_ — {created_date} - {row['feedback_text']}"
                     )
+
+    # ── Section 4: Required Human Review ────────────────────────────
+    st.subheader("Required Human Review")
+    st.markdown("##### Entries processed with low confidence")
+    df_human_review = df_dashboard[df_dashboard["requires_human_review"] == True]
+    if df_human_review.empty:
+        st.info("No items currently flagged for human review.")
+    else:
+        st.dataframe(
+            df_human_review[
+                ["merchant_id", "source_type", "created_date", "feedback_text",
+                 "core_theme", "product_area", "feedback_type", "sentiment",
+                 "urgency_score", "confidence_score"]
+            ],
+            use_container_width=True,
+        )
+
+    st.divider()
 
 
 if page == "💬 Text-to-SQL":
