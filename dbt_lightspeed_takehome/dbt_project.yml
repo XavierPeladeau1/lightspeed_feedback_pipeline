@@ -37,3 +37,6 @@ models:
       +materialized: table
     marts:
       +materialized: table
+    +persist_docs: # Persist model descriptions to the data warehouse, viewable in dbt docs and in the data warehouse
+      relation: true 
+      columns: true

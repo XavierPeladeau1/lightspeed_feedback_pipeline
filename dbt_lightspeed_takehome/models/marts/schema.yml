@@ -1,0 +1,52 @@
+
+version: 2
+
+models:
+  - name: fct_unified_customer_feedback_enriched
+    description: "A fact table that combines and enriches customer feedback data from multiple sources to provide a comprehensive view of merchant sentiment and support interactions."
+    columns:
+      - name: merchant_id
+        data_tests:
+        - not_null
+      - name: source_type
+        data_tests:
+        - not_null
+      - name: source_detail
+        data_tests:
+        - not_null
+      - name: created_date
+        data_tests:
+        - not_null
+      - name: feedback_text
+        data_tests:
+        - not_null
+      - name: business_type
+        data_tests:
+        - not_null
+      - name: subscription_tier
+        data_tests:
+        - not_null
+      - name: monthly_recurring_revenue
+        data_tests:
+        - not_null
+      - name: core_theme
+        data_tests:
+        - not_null
+      - name: product_area
+        data_tests:
+        - not_null
+      - name: feedback_type
+        data_tests:
+        - not_null
+      - name: sentiment
+        data_tests:
+        - not_null
+      - name: urgency_score
+        data_tests:
+        - not_null
+      - name: confidence_score
+        data_tests:
+        - not_null
+      - name: requires_human_review
+        data_tests:
+        - not_null

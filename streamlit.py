@@ -25,8 +25,8 @@ filter_col1, filter_col2 = st.columns(2)
 with filter_col1:
     date_range = st.date_input(
         "Filter by date range",
-        value=(pd.Timestamp("2024-01-01"), pd.Timestamp.today()),
-        min_value=pd.Timestamp("2020-01-01"),
+        value=(pd.Timestamp("2025-05-01"), pd.Timestamp("2025-08-01")),
+        min_value=pd.Timestamp("2025-01-01"),
         max_value=pd.Timestamp.today(),
     )
 
@@ -40,12 +40,12 @@ df_raw = load_dashboard_data(bq_client)
 df_raw["created_date"] = pd.to_datetime(df_raw["created_date"])
 
 merchant_df = (
-    df_raw[["merchant_id", "monthly_recurring_revenue"]]
+    df_raw[["merchant_id", "monthly_recurring_revenue", "subscription_tier"]]
     .drop_duplicates(subset="merchant_id")
     .sort_values("monthly_recurring_revenue", ascending=False)
 )
 merchant_labels = ["All"] + [
-    f"{row.merchant_id} (MRR: ${row.monthly_recurring_revenue:,.0f})"
+    f"Merchant #{row.merchant_id} (MRR: ${row.monthly_recurring_revenue:,.0f}k) (Subscription tier: {row.subscription_tier})"
     for _, row in merchant_df.iterrows()
 ]
 merchant_id_map = {label: row.merchant_id for label, (_, row) in zip(merchant_labels[1:], merchant_df.iterrows())}
@@ -53,10 +53,11 @@ merchant_id_map = {label: row.merchant_id for label, (_, row) in zip(merchant_la
 with filter_col2:
     selected_merchant_label = st.selectbox("Filter by Merchant", options=merchant_labels)
 
-# Create two tabs
-tab1, tab2 = st.tabs(["📊 Executive Dashboard", "💬 Ask the AI"])
+# Sidebar navigation
+with st.sidebar:
+    page = st.radio("Navigation", ["📊 Executive Dashboard", "💬 Text-to-SQL"])
 
-with tab1:
+if page == "📊 Executive Dashboard":
     st.header("Executive Dashboard")
 
     df_dashboard = df_raw.copy()
@@ -152,24 +153,7 @@ with tab1:
     st.subheader("Breakdown by Feedback Type")
 
     if not df_dashboard.empty:
-        feedback_counts = (
-            df_dashboard["feedback_type"]
-            .value_counts()
-            .reset_index()
-            .rename(columns={"feedback_type": "Feedback Type", "count": "Count"})
-        )
-
-        pie_chart = (
-            alt.Chart(feedback_counts)
-            .mark_arc(innerRadius=50)
-            .encode(
-                theta=alt.Theta("Count:Q"),
-                color=alt.Color("Feedback Type:N"),
-                tooltip=["Feedback Type", "Count"],
-            )
-            .properties(width=500, height=400)
-        )
-        st.altair_chart(pie_chart, use_container_width=True)
+        feedback_type_counts = df_dashboard["feedback_type"].value_counts().to_dict()
 
         # LLM-based trend extraction per feedback type
         themes_by_type = {}
@@ -203,9 +187,9 @@ with tab1:
 
         if themes_by_type:
             trends = extract_trends(json.dumps(themes_by_type, sort_keys=True))
-            st.markdown("#### Major Trends")
             for ftype, trend_text in trends.items():
-                st.markdown(f"**{ftype.replace('_', ' ')}**")
+                count = feedback_type_counts.get(ftype, 0)
+                st.markdown(f"**{ftype.replace('_', ' ')} — {count} entries**")
                 st.markdown(trend_text)
     else:
         st.info("No feedback data for the selected filters.")
@@ -230,19 +214,19 @@ with tab1:
         )
 
 
-with tab2:
+if page == "💬 Text-to-SQL":
     # Mocking the client initialization for the sake of the template
 
     # 2. Define the Schema Context for the LLM
     # The LLM needs to know your table structure to write valid SQL
-    TABLE_ID = f"{st.secrets["GCP_PROJECT"]}.lightspeed_takehome.fct_unified_customer_feedback"
+    TABLE_ID = f"{st.secrets["GCP_PROJECT"]}.lightspeed_takehome.fct_unified_customer_feedback_enriched"
     SCHEMA_CONTEXT = f"""
     You are an expert Data Analyst at Lightspeed. Write BigQuery Standard SQL to answer the user's question.
     You are querying a single table named `{TABLE_ID}`.
     Here is the schema:
     - merchant_id (STRING): Unique identifier for the merchant
     - source_type (STRING): Either 'App Review' or 'Support Ticket'
-    - created_at (TIMESTAMP): When the feedback was submitted
+    - created_date (DATE): When the feedback was submitted
     - feedback_text (STRING): The raw text of the review or ticket
     - business_type (STRING): e.g., 'Apparel', 'Restaurant'
     - subscription_tier (STRING): 'Basic', 'Pro', or 'Enterprise'
