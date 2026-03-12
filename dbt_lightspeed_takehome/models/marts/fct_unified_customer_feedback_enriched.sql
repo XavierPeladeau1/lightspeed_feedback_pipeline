@@ -47,7 +47,7 @@ prompt_prep AS (
             'You must return ONLY a valid JSON object with no markdown formatting. Use the exact keys specified below:\n',
             '1. "core_theme": A concise, 3-to-5 word summary of the specific issue.\n',
             '2. "product_area": Must be exactly one of: [POS, eCom, Payments, Hardware, Account_Admin, General_Support].\n',
-            '3. "feedback_type": Must be exactly one of: [Bug_Report, Feature_Request, General_Praise, Churn_Risk, User_Error].\n',
+            '3. "feedback_type": Must be exactly one of: [Bug_Report, Feature_Request, General_Praise, User_Error].\n',
             '4. "sentiment": Must be exactly one of: [Positive, Neutral, Negative].\n',
             '5. "urgency_score": An integer from 1 to 5.\n',
             '6. "confidence_score": A float from 0.0 to 1.0 indicating how confident you are in this extraction.\n\n',

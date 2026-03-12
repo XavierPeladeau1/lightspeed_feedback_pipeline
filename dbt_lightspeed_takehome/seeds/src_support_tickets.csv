@@ -1,101 +1,101 @@
 merchantId,ticketId,category,description,resolution,createdAt
-39,TKT-5787,Hardware,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2025-04-25 09:01:28.463907
-43,TKT-3150,Billing,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2025-10-13 01:18:13.914853
-5,TKT-3930,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Escalated,2025-04-07 02:38:21.073012
-45,TKT-0310,Hardware,Need help setting up employee permissions for the new hires.,Resolved,2026-01-20 03:41:18.382062
-44,TKT-1834,Billing,My card reader won't connect to the iPad via Bluetooth.,Resolved,2025-11-11 12:25:46.139562
-20,TKT-3829,Hardware,I was double charged for my Pro subscription this month.,Pending,2025-10-08 15:15:49.910367
-23,TKT-3763,Onboarding,"eCom inventory sync is failing, showing out-of-stock for items we have.",Resolved,2025-04-15 15:10:05.257884
-33,TKT-6566,Onboarding,The system freezes when trying to process a refund.,Escalated,2025-08-29 18:09:25.154721
-11,TKT-0106,Software,"eCom inventory sync is failing, showing out-of-stock for items we have.",Resolved,2025-12-03 03:40:34.962051
-39,TKT-1333,Onboarding,The system freezes when trying to process a refund.,Escalated,2025-09-24 01:16:58.956710
-15,TKT-2624,Onboarding,The system freezes when trying to process a refund.,Resolved,2025-08-28 03:37:02.820719
-14,TKT-1781,Onboarding,I was double charged for my Pro subscription this month.,Pending,2025-03-30 15:46:33.559498
-16,TKT-8013,Hardware,Need help setting up employee permissions for the new hires.,Pending,2025-05-11 22:10:26.811194
-43,TKT-7736,Software,My card reader won't connect to the iPad via Bluetooth.,Pending,2026-02-04 18:55:42.262000
-22,TKT-2606,Billing,Need help setting up employee permissions for the new hires.,Escalated,2025-06-17 01:02:13.893131
-16,TKT-7468,Onboarding,I was double charged for my Pro subscription this month.,Resolved,2025-11-08 22:08:09.257203
-24,TKT-7234,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Resolved,2025-05-30 16:38:40.778219
-24,TKT-0980,Billing,The system freezes when trying to process a refund.,Pending,2025-12-10 08:54:18.293334
-44,TKT-0097,Billing,My card reader won't connect to the iPad via Bluetooth.,Escalated,2025-09-11 20:11:47.781290
-25,TKT-8208,Billing,My card reader won't connect to the iPad via Bluetooth.,Escalated,2025-04-10 10:34:07.359170
-43,TKT-2191,Hardware,The system freezes when trying to process a refund.,Escalated,2025-11-13 19:04:55.297970
-31,TKT-3619,Billing,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2025-06-10 02:35:43.729314
-22,TKT-9091,Software,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2025-08-12 07:09:20.977876
-16,TKT-9985,Software,My card reader won't connect to the iPad via Bluetooth.,Escalated,2026-02-16 13:44:29.612936
-41,TKT-3534,Hardware,I was double charged for my Pro subscription this month.,Pending,2025-08-03 17:41:40.479728
-2,TKT-4751,Billing,"eCom inventory sync is failing, showing out-of-stock for items we have.",Resolved,2025-03-15 13:59:16.413615
-18,TKT-9911,Billing,Need help setting up employee permissions for the new hires.,Resolved,2025-09-24 13:06:17.954752
-12,TKT-8425,Software,The system freezes when trying to process a refund.,Pending,2026-01-27 21:46:29.180881
-33,TKT-3542,Billing,"eCom inventory sync is failing, showing out-of-stock for items we have.",Pending,2025-08-19 05:21:05.889677
-30,TKT-8498,Billing,I was double charged for my Pro subscription this month.,Resolved,2025-03-15 00:54:22.727100
-29,TKT-8412,Hardware,"eCom inventory sync is failing, showing out-of-stock for items we have.",Resolved,2025-06-16 18:34:32.265366
-43,TKT-1824,Onboarding,The system freezes when trying to process a refund.,Pending,2025-06-23 02:08:19.274741
-5,TKT-8740,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Pending,2025-04-14 21:23:49.378815
-34,TKT-6400,Hardware,Need help setting up employee permissions for the new hires.,Pending,2025-07-12 00:12:26.629835
-43,TKT-2427,Billing,The system freezes when trying to process a refund.,Pending,2025-09-29 16:13:44.405854
-40,TKT-6801,Billing,My card reader won't connect to the iPad via Bluetooth.,Escalated,2025-04-08 15:54:01.627969
-14,TKT-2805,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Escalated,2025-10-10 22:28:11.607193
-35,TKT-2620,Billing,The system freezes when trying to process a refund.,Resolved,2025-07-02 18:26:58.368541
-41,TKT-0533,Hardware,Need help setting up employee permissions for the new hires.,Escalated,2025-11-10 18:30:32.569005
-19,TKT-5869,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Resolved,2025-12-10 22:04:18.112767
-2,TKT-3226,Hardware,I was double charged for my Pro subscription this month.,Pending,2025-03-21 05:36:07.678822
-7,TKT-5634,Hardware,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2025-05-09 07:49:15.302712
-8,TKT-1607,Onboarding,Need help setting up employee permissions for the new hires.,Pending,2025-06-01 10:07:53.102087
-42,TKT-7543,Onboarding,The system freezes when trying to process a refund.,Escalated,2025-06-01 14:25:30.527357
-46,TKT-3654,Software,Need help setting up employee permissions for the new hires.,Escalated,2026-01-21 21:02:28.602473
-6,TKT-4586,Onboarding,The system freezes when trying to process a refund.,Pending,2025-11-15 08:49:24.868312
-17,TKT-8501,Hardware,I was double charged for my Pro subscription this month.,Resolved,2026-01-26 12:14:20.615949
-28,TKT-4294,Onboarding,"eCom inventory sync is failing, showing out-of-stock for items we have.",Pending,2025-03-26 03:41:03.276977
-6,TKT-9655,Billing,The system freezes when trying to process a refund.,Escalated,2025-08-18 13:39:17.585320
-22,TKT-8169,Hardware,Need help setting up employee permissions for the new hires.,Pending,2025-05-20 14:30:56.706172
-12,TKT-0608,Hardware,Need help setting up employee permissions for the new hires.,Resolved,2026-02-13 05:42:02.145811
-42,TKT-8356,Software,The system freezes when trying to process a refund.,Resolved,2025-04-06 17:42:16.084627
-3,TKT-5951,Billing,"eCom inventory sync is failing, showing out-of-stock for items we have.",Resolved,2025-11-30 01:31:26.262806
-36,TKT-4846,Software,My card reader won't connect to the iPad via Bluetooth.,Escalated,2025-07-09 07:34:18.816298
-13,TKT-4823,Software,"eCom inventory sync is failing, showing out-of-stock for items we have.",Pending,2025-08-12 17:51:44.957040
-49,TKT-6299,Software,The system freezes when trying to process a refund.,Resolved,2025-06-30 02:23:06.740899
-17,TKT-8044,Software,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2025-05-27 22:44:30.498613
-16,TKT-9957,Software,My card reader won't connect to the iPad via Bluetooth.,Escalated,2025-08-20 12:55:15.701847
-1,TKT-3872,Software,My card reader won't connect to the iPad via Bluetooth.,Pending,2025-11-07 19:39:30.023319
-15,TKT-4895,Billing,My card reader won't connect to the iPad via Bluetooth.,Resolved,2025-04-15 06:56:26.218564
-16,TKT-3433,Hardware,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2025-05-05 00:00:01.085144
-26,TKT-0379,Hardware,My card reader won't connect to the iPad via Bluetooth.,Pending,2026-01-16 12:55:39.098521
-28,TKT-1769,Billing,The system freezes when trying to process a refund.,Escalated,2025-05-22 04:42:12.434892
-6,TKT-6763,Onboarding,The system freezes when trying to process a refund.,Resolved,2025-05-05 01:54:20.978211
-39,TKT-0163,Hardware,The system freezes when trying to process a refund.,Pending,2025-05-15 10:06:40.580529
-29,TKT-8708,Hardware,My card reader won't connect to the iPad via Bluetooth.,Pending,2025-06-11 04:44:35.322884
-25,TKT-1727,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Pending,2025-11-11 00:09:25.266706
-45,TKT-8957,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Resolved,2025-10-21 22:41:38.609180
-20,TKT-8687,Software,My card reader won't connect to the iPad via Bluetooth.,Resolved,2026-02-02 21:02:30.250793
-17,TKT-7743,Billing,Need help setting up employee permissions for the new hires.,Escalated,2026-01-12 22:22:02.427825
-33,TKT-4873,Billing,Need help setting up employee permissions for the new hires.,Escalated,2025-06-20 11:23:10.138651
-38,TKT-1434,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Escalated,2025-07-12 20:17:23.049409
-7,TKT-8122,Software,Need help setting up employee permissions for the new hires.,Pending,2025-06-04 15:30:48.462752
-14,TKT-2316,Onboarding,I was double charged for my Pro subscription this month.,Pending,2025-08-08 01:14:56.702335
-25,TKT-8760,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Pending,2025-05-26 17:23:29.225627
-27,TKT-6690,Billing,I was double charged for my Pro subscription this month.,Pending,2026-01-19 02:14:17.566159
-9,TKT-9670,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Resolved,2026-02-19 12:10:40.599850
-5,TKT-4668,Hardware,Need help setting up employee permissions for the new hires.,Resolved,2025-12-10 04:52:25.621804
-47,TKT-8937,Billing,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2025-05-31 07:43:41.596437
-3,TKT-6706,Billing,My card reader won't connect to the iPad via Bluetooth.,Pending,2025-07-12 22:45:42.272290
-22,TKT-6272,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Pending,2026-03-05 09:06:15.533962
-38,TKT-8069,Billing,I was double charged for my Pro subscription this month.,Resolved,2025-10-04 07:39:19.808829
-36,TKT-0162,Software,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2026-01-22 18:56:30.379758
-30,TKT-2046,Software,My card reader won't connect to the iPad via Bluetooth.,Pending,2025-07-09 17:49:32.689576
-35,TKT-7556,Billing,My card reader won't connect to the iPad via Bluetooth.,Pending,2025-06-21 19:27:41.559967
-36,TKT-6417,Software,Need help setting up employee permissions for the new hires.,Escalated,2025-03-19 06:14:24.272249
-49,TKT-8053,Hardware,The system freezes when trying to process a refund.,Escalated,2025-11-04 15:20:16.512646
-44,TKT-0033,Billing,My card reader won't connect to the iPad via Bluetooth.,Resolved,2026-01-12 16:48:34.145788
-17,TKT-9232,Billing,I was double charged for my Pro subscription this month.,Pending,2025-09-01 03:27:12.380157
-0,TKT-1937,Software,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2025-11-22 15:40:22.438862
-42,TKT-5299,Onboarding,My card reader won't connect to the iPad via Bluetooth.,Resolved,2026-02-27 04:11:53.893629
-47,TKT-1241,Hardware,My card reader won't connect to the iPad via Bluetooth.,Escalated,2025-10-09 12:56:32.331025
-33,TKT-4966,Software,Need help setting up employee permissions for the new hires.,Pending,2026-02-19 01:02:10.129930
-29,TKT-3193,Billing,"eCom inventory sync is failing, showing out-of-stock for items we have.",Pending,2025-04-18 09:34:23.594014
-19,TKT-4919,Billing,The system freezes when trying to process a refund.,Escalated,2025-12-23 00:43:28.009383
-5,TKT-5865,Hardware,"eCom inventory sync is failing, showing out-of-stock for items we have.",Resolved,2025-04-06 08:47:20.529772
-48,TKT-5067,Hardware,My card reader won't connect to the iPad via Bluetooth.,Pending,2025-04-19 17:27:33.278651
-28,TKT-5726,Onboarding,Need help setting up employee permissions for the new hires.,Escalated,2025-05-15 12:18:18.580835
-28,TKT-7769,Onboarding,I was double charged for my Pro subscription this month.,Resolved,2025-06-18 05:01:18.137797
-48,TKT-3147,Hardware,I was double charged for my Pro subscription this month.,Pending,2025-06-09 05:58:45.170601
+39,TKT-5787,Hardware,My card reader won't connect to the iPad via Bluetooth for the first time.,Escalated,2025-04-25 10:09:13.463907
+43,TKT-3150,Billing,My card reader won't connect to the iPad via Bluetooth for the first time.,Escalated,2025-10-13 02:25:58.914853
+5,TKT-3930,Onboarding,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Escalated,2025-04-07 03:46:06.073012
+45,TKT-0310,Hardware,I was double charged for my Pro subscription this month.,Resolved,2026-01-20 04:49:03.382062
+44,TKT-1834,Billing,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Resolved,2025-11-11 13:33:31.139562
+20,TKT-3829,Hardware,"eCom inventory sync is failing, showing out-of-stock for items we have.",Pending,2025-10-08 16:23:34.910367
+23,TKT-3763,Onboarding,My card reader won't connect to the iPad via Bluetooth for the first time.,Resolved,2025-04-15 16:17:50.257884
+33,TKT-6566,Onboarding,Need help setting up employee permissions for the new hires.,Escalated,2025-08-29 19:17:10.154721
+11,TKT-0106,Software,My card reader won't connect to the iPad via Bluetooth for the first time.,Resolved,2025-12-03 04:48:19.962051
+39,TKT-1333,Onboarding,Need help setting up employee permissions for the new hires.,Escalated,2025-09-24 02:24:43.956710
+15,TKT-2624,Onboarding,Need help setting up employee permissions for the new hires.,Resolved,2025-08-28 04:44:47.820719
+14,TKT-1781,Onboarding,The system freezes when trying to process a refund.,Pending,2025-03-30 16:54:18.559498
+29,TKT-8013,Billing,The system freezes when trying to process a refund.,Resolved,2025-05-11 23:18:11.811194
+29,TKT-7736,Billing,The system freezes when trying to process a refund.,Escalated,2026-02-04 20:03:27.262000
+10,TKT-2606,Hardware,I was double charged for my Pro subscription this month.,Pending,2025-06-17 02:09:58.893131
+37,TKT-7468,Billing,The system freezes when trying to process a refund.,Pending,2025-11-08 23:15:54.257203
+44,TKT-7234,Billing,I was double charged for my Pro subscription this month.,Pending,2025-05-30 17:46:25.778219
+12,TKT-0980,Onboarding,I was double charged for my Pro subscription this month.,Resolved,2025-12-10 10:02:03.293334
+15,TKT-0097,Onboarding,Need help setting up employee permissions for the new hires.,Pending,2025-09-11 21:19:32.781290
+36,TKT-8208,Billing,The system freezes when trying to process a refund.,Pending,2025-04-10 11:41:52.359170
+1,TKT-2191,Onboarding,"eCom inventory sync is failing, showing out-of-stock for items we have.",Resolved,2025-11-13 20:12:40.297970
+36,TKT-3619,Hardware,Need help setting up employee permissions for the new hires.,Escalated,2025-06-10 03:43:28.729314
+31,TKT-9091,Billing,My card reader won't connect to the iPad via Bluetooth for the first time.,Escalated,2025-08-12 08:17:05.977876
+22,TKT-9985,Software,The system freezes when trying to process a refund.,Resolved,2026-02-16 14:52:14.612936
+39,TKT-3534,Billing,The system freezes when trying to process a refund.,Escalated,2025-08-03 18:49:25.479728
+49,TKT-4751,Software,The system freezes when trying to process a refund.,Resolved,2025-03-15 15:07:01.413615
+40,TKT-9911,Hardware,"eCom inventory sync is failing, showing out-of-stock for items we have.",Pending,2025-09-24 14:14:02.954752
+2,TKT-8425,Billing,The system freezes when trying to process a refund.,Resolved,2026-01-27 22:54:14.180881
+5,TKT-3542,Billing,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2025-08-19 06:28:50.889677
+26,TKT-8498,Software,My card reader won't connect to the iPad via Bluetooth for the first time.,Resolved,2025-03-15 02:02:07.727100
+34,TKT-8412,Billing,Need help setting up employee permissions for the new hires.,Escalated,2025-06-16 19:42:17.265366
+17,TKT-1824,Software,"eCom inventory sync is failing, showing out-of-stock for items we have.",Pending,2025-06-23 03:16:04.274741
+18,TKT-8740,Billing,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Pending,2025-04-14 22:31:34.378815
+4,TKT-6400,Software,My card reader won't connect to the iPad via Bluetooth for the first time.,Escalated,2025-07-12 01:20:11.629835
+46,TKT-2427,Onboarding,Need help setting up employee permissions for the new hires.,Pending,2025-09-29 17:21:29.405854
+5,TKT-6801,Onboarding,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Pending,2025-04-08 17:01:46.627969
+34,TKT-2805,Hardware,I was double charged for my Pro subscription this month.,Pending,2025-10-10 23:35:56.607193
+43,TKT-2620,Billing,Need help setting up employee permissions for the new hires.,Pending,2025-07-02 19:34:43.368541
+40,TKT-0533,Billing,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Escalated,2025-11-10 19:38:17.569005
+14,TKT-5869,Onboarding,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Escalated,2025-12-10 23:12:03.112767
+35,TKT-3226,Billing,Need help setting up employee permissions for the new hires.,Resolved,2025-03-21 06:43:52.678822
+41,TKT-5634,Hardware,The system freezes when trying to process a refund.,Pending,2025-05-09 08:57:00.302712
+44,TKT-1607,Billing,The system freezes when trying to process a refund.,Pending,2025-06-01 11:15:38.102087
+7,TKT-7543,Software,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Resolved,2025-06-01 15:33:15.527357
+19,TKT-3654,Onboarding,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Resolved,2026-01-21 22:10:13.602473
+15,TKT-4586,Software,I was double charged for my Pro subscription this month.,Pending,2025-11-15 09:57:09.868312
+23,TKT-8501,Onboarding,Need help setting up employee permissions for the new hires.,Escalated,2026-01-26 13:22:05.615949
+46,TKT-4294,Software,I was double charged for my Pro subscription this month.,Escalated,2025-03-26 04:48:48.276977
+6,TKT-9655,Onboarding,Need help setting up employee permissions for the new hires.,Pending,2025-08-18 14:47:02.585320
+17,TKT-8169,Hardware,The system freezes when trying to process a refund.,Pending,2025-05-20 15:38:41.706172
+13,TKT-0608,Onboarding,I was double charged for my Pro subscription this month.,Resolved,2026-02-13 06:49:47.145811
+23,TKT-8356,Hardware,The system freezes when trying to process a refund.,Pending,2025-04-06 18:50:01.084627
+34,TKT-5951,Billing,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Pending,2025-11-30 02:39:11.262806
+17,TKT-4846,Software,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Pending,2025-07-09 08:42:03.816298
+5,TKT-4823,Software,The system freezes when trying to process a refund.,Escalated,2025-08-12 18:59:29.957040
+38,TKT-6299,Hardware,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Pending,2025-06-30 03:30:51.740899
+15,TKT-8044,Software,Need help setting up employee permissions for the new hires.,Resolved,2025-05-27 23:52:15.498613
+4,TKT-9957,Software,Need help setting up employee permissions for the new hires.,Resolved,2025-08-20 14:03:00.701847
+14,TKT-3872,Billing,My card reader won't connect to the iPad via Bluetooth for the first time.,Escalated,2025-11-07 20:47:15.023319
+0,TKT-4895,Billing,My card reader won't connect to the iPad via Bluetooth for the first time.,Resolved,2025-04-15 08:04:11.218564
+34,TKT-3433,Billing,My card reader won't connect to the iPad via Bluetooth for the first time.,Resolved,2025-05-05 01:07:46.085144
+42,TKT-0379,Hardware,My card reader won't connect to the iPad via Bluetooth for the first time.,Resolved,2026-01-16 14:03:24.098521
+22,TKT-1769,Software,Need help setting up employee permissions for the new hires.,Pending,2025-05-22 05:49:57.434892
+1,TKT-6763,Software,"eCom inventory sync is failing, showing out-of-stock for items we have.",Resolved,2025-05-05 03:02:05.978211
+8,TKT-0163,Onboarding,Need help setting up employee permissions for the new hires.,Resolved,2025-05-15 11:14:25.580529
+47,TKT-8708,Hardware,I was double charged for my Pro subscription this month.,Pending,2025-06-11 05:52:20.322884
+49,TKT-1727,Billing,Need help setting up employee permissions for the new hires.,Escalated,2025-11-11 01:17:10.266706
+6,TKT-8957,Onboarding,Need help setting up employee permissions for the new hires.,Resolved,2025-10-21 23:49:23.609180
+39,TKT-8687,Hardware,The system freezes when trying to process a refund.,Escalated,2026-02-02 22:10:15.250793
+33,TKT-7743,Billing,I was double charged for my Pro subscription this month.,Escalated,2026-01-12 23:29:47.427825
+1,TKT-4873,Hardware,I was double charged for my Pro subscription this month.,Pending,2025-06-20 12:30:55.138651
+27,TKT-1434,Hardware,I was double charged for my Pro subscription this month.,Escalated,2025-07-12 21:25:08.049409
+28,TKT-8122,Hardware,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Pending,2025-06-04 16:38:33.462752
+38,TKT-2316,Software,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Resolved,2025-08-08 02:22:41.702335
+17,TKT-8760,Billing,I was double charged for my Pro subscription this month.,Escalated,2025-05-26 18:31:14.225627
+33,TKT-6690,Billing,I was double charged for my Pro subscription this month.,Escalated,2026-01-19 03:22:02.566159
+38,TKT-9670,Onboarding,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Escalated,2026-02-19 13:18:25.599850
+7,TKT-4668,Software,I was double charged for my Pro subscription this month.,Pending,2025-12-10 06:00:10.621804
+14,TKT-8937,Onboarding,"eCom inventory sync is failing, showing out-of-stock for items we have.",Pending,2025-05-31 08:51:26.596437
+25,TKT-6706,Onboarding,The system freezes when trying to process a refund.,Resolved,2025-07-12 23:53:27.272290
+20,TKT-6272,Onboarding,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2026-03-05 10:14:00.533962
+16,TKT-8069,Billing,My card reader won't connect to the iPad via Bluetooth for the first time.,Escalated,2025-10-04 08:47:04.808829
+30,TKT-0162,Hardware,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Resolved,2026-01-22 20:04:15.379758
+5,TKT-2046,Onboarding,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Escalated,2025-07-09 18:57:17.689576
+47,TKT-7556,Billing,My card reader won't connect to the iPad via Bluetooth for the first time.,Escalated,2025-06-21 20:35:26.559967
+3,TKT-6417,Billing,The system freezes when trying to process a refund.,Resolved,2025-03-19 07:22:09.272249
+26,TKT-8053,Billing,The system freezes when trying to process a refund.,Pending,2025-11-04 16:28:01.512646
+46,TKT-0033,Hardware,"eCom inventory sync is failing, showing out-of-stock for items we have.",Escalated,2026-01-12 17:56:19.145788
+19,TKT-9232,Billing,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Escalated,2025-09-01 04:34:57.380157
+32,TKT-1937,Software,My card reader won't connect to the iPad via Bluetooth for the first time.,Escalated,2025-11-22 16:48:07.438862
+30,TKT-5299,Software,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Pending,2026-02-27 05:19:38.893629
+35,TKT-1241,Billing,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Pending,2025-10-09 14:04:17.331025
+36,TKT-4966,Software,I was double charged for my Pro subscription this month.,Escalated,2026-02-19 02:09:55.129930
+49,TKT-3193,Hardware,Need help setting up employee permissions for the new hires.,Escalated,2025-04-18 10:42:08.594014
+44,TKT-4919,Billing,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Resolved,2025-12-23 01:51:13.009383
+17,TKT-5865,Billing,"eCom inventory sync is failing, showing out-of-stock for items we have.",Pending,2025-04-06 09:55:05.529772
+0,TKT-5067,Software,My card reader won't connect to the iPad via Bluetooth for the first time.,Escalated,2025-04-19 18:35:18.278651
+42,TKT-5726,Onboarding,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Resolved,2025-05-15 13:26:03.580835
+47,TKT-7769,Hardware,"My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",Escalated,2025-06-18 06:09:03.137797
+33,TKT-3147,Software,I was double charged for my Pro subscription this month.,Pending,2025-06-09 07:06:30.170601

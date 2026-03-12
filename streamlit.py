@@ -30,7 +30,6 @@ with filter_col1:
         max_value=pd.Timestamp.today(),
     )
 
-@st.cache_data
 def load_dashboard_data(_client):
     return _client.query(
         "SELECT * FROM `lightspeed-takehome.lightspeed_takehome.fct_unified_customer_feedback_enriched`"
@@ -202,16 +201,30 @@ if page == "📊 Executive Dashboard":
     if df_churn.empty:
         st.success("No churn risks identified for the selected filters.")
     else:
-        st.dataframe(
-            df_churn[
-                ["merchant_id", "business_type", "subscription_tier",
-                 "monthly_recurring_revenue", "core_theme", "feedback_text",
-                 "urgency_score"]
-            ]
+        high_urgency = df_churn[df_churn["urgency_score"] >= 4]
+        churn_merchants = (
+            df_churn[["merchant_id", "subscription_tier", "monthly_recurring_revenue"]]
+            .drop_duplicates(subset="merchant_id")
             .sort_values("monthly_recurring_revenue", ascending=False)
-            .reset_index(drop=True),
-            use_container_width=True,
         )
+        for _, merchant in churn_merchants.iterrows():
+            mid = merchant["merchant_id"]
+            mrr = merchant["monthly_recurring_revenue"]
+            tier = merchant["subscription_tier"]
+            m_entries = high_urgency[high_urgency["merchant_id"] == mid]
+            hi_reviews = int((m_entries["source_type"] == "App Review").sum())
+            hi_tickets = int((m_entries["source_type"] == "Support Ticket").sum())
+
+            with st.expander(
+                f"Merchant {mid}  ·  {tier}  ·  MRR: ${mrr:,.0f}  ·  "
+                f"🔴 {hi_tickets} high-priority tickets  ·  🔴 {hi_reviews} high-priority reviews"
+            ):
+                merchant_churn = df_churn[df_churn["merchant_id"] == mid]
+                for _, row in merchant_churn.iterrows():
+                    st.markdown(
+                        f"- **[{row['source_type']}]** (urgency {row['urgency_score']}) "
+                        f"_{row['core_theme']}_ — {row['feedback_text']}"
+                    )
 
 
 if page == "💬 Text-to-SQL":
