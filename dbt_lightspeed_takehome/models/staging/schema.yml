@@ -64,5 +64,5 @@ models:
           - accepted_values:
               arguments:
                 values: ["Resolved", "Pending", "Escalated"]
-      - name: created_at
-        description: "The date and time the support ticket was created"
+      - name: create_date
+        description: "The date the support ticket was created"

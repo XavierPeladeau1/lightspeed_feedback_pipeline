@@ -43,7 +43,7 @@ for _ in range(NUM_REVIEWS):
     template = random.choice(review_templates)
     reviews_data.append({
         'merchant_id': random.choice(merchant_ids) if random.random() >= 0.05 else None, # Set 5% of merchant ids to None (Unauthenticated reviews)
-        'rating': str(template[1]) if random.random() >= 0.05 else "-1", # Set 5% of ratings to impossible values 
+        'rating': str(template[1]),
         'review_text': template[0],
         'date': fake.date_between(start_date='-1y', end_date='today'),
         'platform': random.choice(['iOS', 'Android'])

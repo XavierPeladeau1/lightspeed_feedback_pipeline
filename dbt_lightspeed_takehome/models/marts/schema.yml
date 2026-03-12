@@ -35,12 +35,21 @@ models:
       - name: product_area
         data_tests:
         - not_null
+        - accepted_values:
+            arguments:
+              values: ["POS", "eCom", "Payments", "Hardware", "Account_Admin", "General_Support"]
       - name: feedback_type
         data_tests:
         - not_null
+        - accepted_values:
+            arguments:
+              values: ["Bug_Report", "Feature_Request", "General_Praise", "User_Error", "Churn_Risk"]
       - name: sentiment
         data_tests:
         - not_null
+        - accepted_values:
+            arguments:
+              values: ["Positive", "Neutral", "Negative"]
       - name: urgency_score
         data_tests:
         - not_null

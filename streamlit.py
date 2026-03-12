@@ -10,10 +10,9 @@ st.set_page_config(layout="wide")
 
 # Initialize API clients (Ensure your GCP credentials and API key are in Streamlit secrets)
 genai_client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
-bq_client = bigquery.Client(project=st.secrets["GCP_PROJECT"])
 @st.cache_resource
 def get_bq_client():
-    return bigquery.Client()
+    return bigquery.Client(project=st.secrets["GCP_PROJECT"])
 
 bq_client = get_bq_client()
 
@@ -128,6 +127,50 @@ if page == "📊 Executive Dashboard":
         delta=_delta(neg_tickets, prev_neg_tickets),
         delta_color="inverse",
     )
+
+    st.divider()
+
+    # ── Section 1b: Charts ──────────────────────────────────────────
+    st.subheader("Visual Breakdown")
+
+    if not df_dashboard.empty:
+        chart_col1, chart_col2 = st.columns(2)
+
+        with chart_col1:
+            # Sentiment distribution by source type
+            sentiment_counts = (
+                df_dashboard.groupby(["source_type", "sentiment"])
+                .size()
+                .reset_index(name="count")
+            )
+            st.markdown("**Sentiment by Source Type**")
+            st.bar_chart(
+                sentiment_counts.pivot(index="source_type", columns="sentiment", values="count").fillna(0),
+            )
+
+        with chart_col2:
+            # Product area breakdown by sentiment
+            product_sentiment = (
+                df_dashboard.groupby(["product_area", "sentiment"])
+                .size()
+                .reset_index(name="count")
+            )
+            st.markdown("**Feedback by Product Area**")
+            st.bar_chart(
+                product_sentiment.pivot(index="product_area", columns="sentiment", values="count").fillna(0),
+            )
+
+        # Feedback volume over time
+        volume_over_time = (
+            df_dashboard.set_index("created_date")
+            .resample("W")["feedback_text"]
+            .count()
+            .rename("volume")
+        )
+        st.markdown("**Feedback Volume Over Time (weekly)**")
+        st.line_chart(volume_over_time)
+    else:
+        st.info("No data available for charts.")
 
     st.divider()
 

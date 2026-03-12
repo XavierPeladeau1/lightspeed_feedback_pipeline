@@ -33,3 +33,4 @@ LLMs can support almost any processing step in theory, but compared to well-defi
 dbt's native features have been used to ensure data quality and consistency throughout the pipeline. Automated test are therefore run every time the tables are updated. They check for issues such as missing values, duplicates, and referential integrity. For example, a test checks that there are no reviews without a corresponding merchant, and another test checks that all support tickets have a valid resolution status.
 
 ![dbt tests](dbt_tests_examples.png)
+![dbt tests](dbt_tests_examples_2.png)
