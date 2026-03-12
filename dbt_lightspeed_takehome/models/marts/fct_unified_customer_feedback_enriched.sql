@@ -59,8 +59,7 @@ final AS (
         CAST(JSON_VALUE(ml_generate_text_llm_result, '$.confidence_score') AS FLOAT64) AS confidence_score,
         -- Flag low-confidence outputs for human review (handles the hallucination requirement)
         CASE 
-            WHEN CAST(JSON_VALUE(ml_generate_text_llm_result, '$.confidence_score') AS FLOAT64) < 0.8 THEN TRUE
-            WHEN CAST(JSON_VALUE(ml_generate_text_llm_result, '$.urgency_score') AS INT64) >= 4 THEN TRUE -- Automatically flag high-urgency items for review
+            WHEN CAST(JSON_VALUE(ml_generate_text_llm_result, '$.confidence_score') AS FLOAT64) < 0.7 THEN TRUE
             ELSE FALSE 
         END AS requires_human_review
     FROM sanitized

@@ -1,8 +1,9 @@
 logs/
 venv/
-.streamlit/
+secrets.toml
 *.pyc
 __pycache__/
 dbt_modules/
 target/
 seeds/
+dbt_lightspeed_takehome/.user.yml

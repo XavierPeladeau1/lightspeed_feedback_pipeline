@@ -24,14 +24,15 @@ filter_col1, filter_col2 = st.columns(2)
 with filter_col1:
     date_range = st.date_input(
         "Filter by date range",
-        value=(pd.Timestamp("2025-01-01"), pd.Timestamp("2025-11-01")),
+        value=(pd.Timestamp("2025-09-01"), pd.Timestamp("2025-12-31")),
         min_value=pd.Timestamp("2025-01-01"),
         max_value=pd.Timestamp.today(),
     )
 
 def load_dashboard_data(_client):
+    
     return _client.query(
-        "SELECT * FROM `lightspeed-takehome.lightspeed_takehome.fct_unified_customer_feedback_enriched`"
+        f"SELECT * FROM `{st.secrets['GCP_PROJECT']}.lightspeed_takehome.fct_unified_customer_feedback_enriched`"
     ).to_dataframe()
 
 df_raw = load_dashboard_data(bq_client)
@@ -277,7 +278,7 @@ if page == "💬 Text-to-SQL":
 
     # 2. Define the Schema Context for the LLM
     # The LLM needs to know your table structure to write valid SQL
-    TABLE_ID = f"{st.secrets["GCP_PROJECT"]}.lightspeed_takehome.fct_unified_customer_feedback_enriched"
+    TABLE_ID = f"{st.secrets['GCP_PROJECT']}.lightspeed_takehome.fct_unified_customer_feedback_enriched"
     SCHEMA_CONTEXT = f"""
     You are an expert Data Analyst at Lightspeed. Write BigQuery Standard SQL to answer the user's question.
     You are querying a single table named `{TABLE_ID}`.

@@ -54,7 +54,7 @@ df_reviews = pd.DataFrame(reviews_data)
 # 3. Generate Support Tickets with Templated Text
 ticket_categories = ['Hardware', 'Software', 'Billing', 'Onboarding']
 ticket_descriptions = [
-    "My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers.",
+    "My card reader won't connect to the iPad via Bluetooth, again. We are considering switching POS providers. I WILL CHURN.",
     "My card reader won't connect to the iPad via Bluetooth for the first time.",
     "eCom inventory sync is failing, showing out-of-stock for items we have.",
     "I was double charged for my Pro subscription this month.",
